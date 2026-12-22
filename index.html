@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>João Pereira — Engenheiro Informático</title>
+<meta name="description" content="Portfólio de João Pereira: backend, infraestrutura e DevOps. Osmose V2, Pi-Shield e outros projetos.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#06161E">
+<meta property="og:title" content="João Pereira — Portfólio">
+<meta property="og:description" content="Backend, infraestrutura e DevOps.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#06161E; --surface:#0B222D; --surface2:#0F2B38; --line:#17394A;
+  --text:#E4F0F2; --muted:#86A3AD; --water:#4FE3D6; --water-dim:#2A8F8A; --amber:#FFB547;
+  --display:"Bricolage Grotesque","IBM Plex Sans",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --code:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font:17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(900px 520px at 78% -8%,rgba(79,227,214,.13),transparent 62%),
+    radial-gradient(700px 500px at -10% 40%,rgba(79,227,214,.05),transparent 60%),
+    linear-gradient(var(--ink),var(--ink));}
+/* grelha de fundo subtil, como papel de esquema */
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.35;
+  background-image:linear-gradient(rgba(23,57,74,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(23,57,74,.5) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:linear-gradient(180deg,#000 0,transparent 70%);-webkit-mask-image:linear-gradient(180deg,#000 0,transparent 70%)}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--water);color:var(--ink);padding:8px 14px;border-radius:8px}
+:focus-visible{outline:2px solid var(--water);outline-offset:3px;border-radius:4px}
+
+/* ---------- header ---------- */
+.top{position:sticky;top:0;z-index:40;background:rgba(6,22,30,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;height:68px;gap:28px}
+.name{font:600 18px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--water);box-shadow:0 0 10px var(--water)}
+.top nav{margin-left:auto}
+.top ul{display:flex;gap:26px;list-style:none}
+.top nav a{font-size:14px;color:var(--muted);text-decoration:none;transition:color .2s}
+.top nav a:hover{color:var(--text)}
+#lang{font:500 13px var(--body);color:var(--text);background:none;border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+#lang:hover{border-color:var(--water-dim)}
+@media(max-width:900px){.top nav{display:none}#lang{margin-left:auto}.status{display:none}}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.08fr;gap:48px;align-items:center}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{font:800 clamp(44px,5.4vw,74px)/.98 var(--display);letter-spacing:-.035em}
+.hero h1 .glow{display:block;color:transparent;background:linear-gradient(100deg,#E4F0F2 10%,#4FE3D6 55%,#9FF6EE 90%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 28px rgba(79,227,214,.25))}
+.hero .tagline{margin-top:14px;font:600 clamp(20px,2.2vw,26px)/1.2 var(--display);color:var(--water)}
+.hero p.intro{margin-top:26px;max-width:34em;color:#B9CDD3;font-size:18px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--body);padding:13px 22px;border-radius:10px;text-decoration:none;transition:background .2s,border-color .2s,box-shadow .2s}
+.btn.main{background:var(--water);color:var(--ink);box-shadow:0 0 0 0 rgba(79,227,214,0),0 8px 30px -8px rgba(79,227,214,.55)}
+.btn.main:hover{box-shadow:0 0 0 4px rgba(79,227,214,.18),0 10px 36px -6px rgba(79,227,214,.7)}
+.btn.line{border:1px solid var(--line);color:var(--text)}
+.btn.line:hover{border-color:var(--water-dim);background:rgba(79,227,214,.05)}
+
+/* diagrama vivo */
+.sys{position:relative;background:linear-gradient(180deg,rgba(15,43,56,.75),rgba(11,34,45,.55));border:1px solid var(--line);border-radius:20px;padding:18px 18px 14px;box-shadow:0 30px 80px -40px rgba(79,227,214,.35),inset 0 1px 0 rgba(255,255,255,.04)}
+.sys-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);padding:2px 6px 10px}
+.sys-head b{color:var(--text);font-weight:600}
+.live{display:inline-flex;align-items:center;gap:7px}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--water);animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{50%{opacity:.25}}
+.sys svg{display:block;width:100%;height:auto}
+.node rect,.node circle.c{fill:#0C2531;stroke:#24546A;stroke-width:1.2;transition:stroke .2s,fill .2s}
+.node text{fill:var(--text);font:600 13px var(--body)}
+.node text.s{fill:var(--muted);font:400 10.5px var(--body)}
+.node{cursor:pointer;outline:none}
+.node:hover rect,.node:hover circle.c,.node:focus-visible rect,.node:focus-visible circle.c,.node.on rect,.node.on circle.c{stroke:var(--water);fill:#0F3140}
+.node.on rect{filter:url(#halo)}
+.pipe{fill:none;stroke:#1C4558;stroke-width:2}
+.pipe.flow{stroke:url(#pipeGrad);stroke-width:2;stroke-dasharray:4 10;animation:dash 1.2s linear infinite;opacity:.8}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.pkt{fill:#9FF6EE;filter:url(#glow)}
+.pkt.alert{fill:var(--amber)}
+.sensor circle.c{fill:#0C2531}
+.sensor .dot{fill:var(--water)}
+.sensor .dot.alert{fill:var(--amber)}
+.detail{min-height:86px;margin-top:6px;padding:14px 16px;border-top:1px solid var(--line);font-size:14.5px;color:#B9CDD3}
+.detail strong{display:block;color:var(--text);font:600 15px var(--display);margin-bottom:2px}
+.hint{font-size:12.5px;color:var(--muted);padding:0 6px}
+.log{font:12px/1.6 var(--code);color:var(--water-dim);padding:6px 6px 0;height:21px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+
+/* ---------- explorador de projetos ---------- */
+.explorer{margin-top:36px;display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+@media(max-width:940px){.explorer{grid-template-columns:1fr}}
+.tabs{display:flex;flex-direction:column;gap:6px;position:sticky;top:90px}
+@media(max-width:940px){.tabs{position:static;flex-direction:row;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}}
+.tabs button{text-align:left;background:transparent;border:1px solid transparent;border-left:2px solid var(--line);color:var(--text);padding:12px 16px;border-radius:0 10px 10px 0;cursor:pointer;font:inherit;transition:background .2s,border-color .2s;flex:0 0 auto}
+.tabs button b{display:block;font:600 17px/1.2 var(--display)}
+.tabs button span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.tabs button:hover{background:rgba(79,227,214,.04)}
+.tabs button[aria-selected="true"]{border-left-color:var(--water);background:linear-gradient(90deg,rgba(79,227,214,.10),transparent);box-shadow:-8px 0 24px -12px var(--water)}
+.panel{border:1px solid var(--line);border-radius:22px;padding:32px;background:linear-gradient(135deg,rgba(15,43,56,.65),rgba(6,22,30,.25));animation:panelIn .35s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:640px){.panel{padding:22px}}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.ph h3{font:800 clamp(28px,3.4vw,40px)/1 var(--display);letter-spacing:-.03em}
+.ph .ctx{color:var(--muted);font-size:14.5px;margin-top:8px}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.btn.sm{padding:9px 16px;font-size:14px;border-radius:9px}
+.sum{margin-top:18px;color:#B9CDD3;max-width:44em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:28px}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.cols h4{font:600 18px var(--display);margin-bottom:10px}
+.cols h4:not(:first-child){margin-top:24px}
+.pts{list-style:none;display:grid;gap:10px}
+.pts li{position:relative;padding-left:18px;color:#B9CDD3;font-size:15.5px}
+.pts li:before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--water);box-shadow:0 0 8px rgba(79,227,214,.6)}
+.pts b{color:var(--text);font-weight:600}
+.viz{background:rgba(6,22,30,.55);border:1px solid var(--line);border-radius:16px;padding:20px;align-self:start}
+.cols > .viz.wide{grid-column:1/-1}
+.cols > .viz.wide svg.mini{max-width:640px;margin:0 auto}
+.viz .vt{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.stack{margin-top:18px;color:var(--muted);font-size:13.5px}
+svg.mini{display:block;width:100%;height:auto}
+svg.mini > text.s{fill:var(--muted);font:400 11px var(--body)}
+.roleout{min-height:72px;margin-top:12px;font-size:14.5px;color:#B9CDD3}
+.roleout strong{display:block;color:var(--text);font:600 15px var(--display)}
+.roles{display:flex;flex-wrap:wrap;gap:8px}
+.role{font:500 14px var(--code);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer;transition:.2s}
+.role:hover{color:var(--text)}
+.role.on{color:var(--ink);background:var(--water);border-color:var(--water);box-shadow:0 0 18px -4px var(--water)}
+.seats{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin-bottom:14px}
+.seats i{aspect-ratio:1;border-radius:6px;background:var(--surface2);border:1px solid var(--line);transition:background .25s,border-color .25s,box-shadow .25s}
+.seats i.cap{border-color:var(--water-dim)}
+.seats i.ok{background:var(--water);border-color:var(--water);box-shadow:0 0 12px -2px var(--water)}
+.seats i.no{background:rgba(255,181,71,.15);border-color:rgba(255,181,71,.5)}
+.seatres{min-height:24px;margin-top:10px;font-size:14px;color:var(--muted)}
+.seatres b{color:var(--water)}
+svg .shelf{stroke:#2E6478;stroke-width:3;fill:none}
+svg .box{fill:#14404F;stroke:#2A8F8A}
+svg.iso .node[data-a="sh"] > g > rect:first-child{fill:#0C2531;stroke:#24546A}
+svg .arm{stroke:var(--water);stroke-width:3;fill:none;stroke-linecap:round}
+.robot rect{fill:#0F3140!important;stroke:var(--water)!important}
+
+
+.shot{margin-top:24px}
+.shot-tabs{display:flex;gap:8px;margin-bottom:12px}
+.st{font:500 14px var(--body);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer}
+.st.on{color:var(--ink);background:var(--water);border-color:var(--water)}
+.frame{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0A1E28;padding-top:28px;box-shadow:0 24px 60px -30px rgba(79,227,214,.45)}
+.frame .dots{position:absolute;top:10px;left:12px;display:flex;gap:6px}
+.frame .dots i{width:9px;height:9px;border-radius:50%;background:#24546A}
+.frame img{display:block;width:100%;height:auto}
+.cls-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cls{font:500 14px var(--code);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+.cls.on{color:var(--ink);background:var(--water);border-color:var(--water)}
+.res{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.res li{font-size:13.5px;padding:5px 10px;border-radius:7px;border:1px solid var(--line);background:var(--surface)}
+/* ---------- secções ---------- */
+section.block{padding:96px 0 40px}
+.block h2{font:800 clamp(32px,4.2vw,52px)/1.02 var(--display);letter-spacing:-.03em;max-width:16ch}
+.block .lede{color:var(--muted);margin-top:14px;max-width:38em}
+
+/* o que faço: 3 colunas com filetes, sem cartões */
+.does{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line)}
+.does > div{padding:28px 28px 8px 0}
+.does > div + div{padding-left:28px;border-left:1px solid var(--line)}
+.does h3{font:600 21px/1.2 var(--display);margin-bottom:10px}
+.does p{color:var(--muted);font-size:15.5px}
+.does .k{display:block;margin-top:14px;font-size:13.5px;color:var(--water)}
+@media(max-width:860px){.does{grid-template-columns:1fr}.does > div,.does > div + div{padding:24px 0;border-left:0;border-top:1px solid var(--line)}.does > div:first-child{border-top:0}}
+
+/* estudo de caso */
+.case{margin-top:48px;display:grid;grid-template-columns:300px 1fr;gap:48px;padding:40px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,rgba(15,43,56,.6),rgba(6,22,30,.2))}
+@media(max-width:900px){.case{grid-template-columns:1fr;padding:26px;gap:28px}}
+.case aside h3{font:800 40px/1 var(--display);letter-spacing:-.03em}
+.case aside p{color:var(--muted);font-size:15px;margin-top:10px}
+.facts{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
+.facts li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.facts li span:first-child{color:var(--muted)}
+.facts li span:last-child{text-align:right}
+.case aside .btn{margin-top:22px}
+.case-body h4{font:600 19px var(--display);margin:0 0 8px}
+.case-body h4:not(:first-child){margin-top:30px}
+.case-body p{color:#B9CDD3;font-size:16px;max-width:40em}
+.decisions{list-style:none;display:grid;gap:12px;margin-top:4px}
+.decisions li{padding:14px 16px;border-radius:12px;background:rgba(6,22,30,.55);border:1px solid var(--line)}
+.decisions b{display:block;font-weight:600;color:var(--text);font-size:15.5px}
+.decisions span{color:var(--muted);font-size:14.5px}
+.stack{margin-top:14px;color:var(--muted);font-size:14.5px}
+.stack em{font-style:normal;color:var(--text)}
+
+/* outros projetos: lista tipo tabela */
+.rows{margin-top:40px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1.1fr 1.6fr 1fr 90px;gap:24px;align-items:baseline;padding:24px 4px;border-bottom:1px solid var(--line);transition:background .2s}
+.row:hover{background:rgba(79,227,214,.03)}
+.row h3{font:600 22px/1.2 var(--display);letter-spacing:-.01em}
+.row .ctx{display:block;font:400 13.5px var(--body);color:var(--muted);margin-top:4px}
+.row p{color:#B9CDD3;font-size:15.5px}
+.row .tech{color:var(--muted);font-size:14px}
+.row a.go{font-size:14px;color:var(--water);text-decoration:none;white-space:nowrap}
+.row a.go:hover{text-decoration:underline}
+@media(max-width:860px){.row{grid-template-columns:1fr;gap:8px}}
+
+/* percurso */
+.path{margin-top:44px;list-style:none;position:relative}
+.path:before{content:"";position:absolute;left:94px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--water),var(--line) 60%)}
+.path li{display:grid;grid-template-columns:80px 1fr;gap:42px;padding:0 0 30px;position:relative}
+.path li:after{content:"";position:absolute;left:89px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid var(--water)}
+.path li.now:after{background:var(--water);box-shadow:0 0 14px var(--water)}
+.path time{font:600 15px var(--display);color:var(--muted);text-align:right}
+.path h3{font:600 19px/1.3 var(--display)}
+.path p{color:var(--muted);font-size:15px;margin-top:3px;max-width:40em}
+@media(max-width:600px){.path:before{left:6px}.path li{grid-template-columns:1fr;gap:2px;padding-left:28px}.path li:after{left:1px}.path time{text-align:left}}
+
+/* competências */
+.skills{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+@media(max-width:860px){.skills{grid-template-columns:1fr 1fr}}
+.skills h3{font:600 16px var(--display);color:var(--water);margin-bottom:10px}
+.skills ul{list-style:none}
+.skills li{padding:6px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+
+/* contacto */
+.contact{padding:110px 0 90px;text-align:left}
+.contact h2{font:800 clamp(32px,4.2vw,52px)/1.02 var(--display);letter-spacing:-.03em}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:28px}
+.mail a.addr{font:600 clamp(24px,4.4vw,54px)/1.1 var(--display);letter-spacing:-.02em;text-decoration:none;color:var(--water);text-shadow:0 0 34px rgba(79,227,214,.35);word-break:break-all}
+.mail a.addr:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+#copy{font:500 14px var(--body);color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer}
+#copy:hover{border-color:var(--water-dim)}
+.links{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--muted)}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pkt{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-pt="Saltar para o conteúdo" data-en="Skip to content">Saltar para o conteúdo</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="name" href="#main">João Pereira</a>
+    <span class="status"><i></i><span data-pt="Disponível para começar já" data-en="Available to start now">Disponível para começar já</span></span>
+    <nav aria-label="Navegação">
+      <ul>
+        <li><a href="#trabalho" data-pt="Trabalho" data-en="Work">Trabalho</a></li>
+        <li><a href="#projetos" data-pt="Projetos" data-en="Projects">Projetos</a></li>
+        <li><a href="#percurso" data-pt="Percurso" data-en="Journey">Percurso</a></li>
+        <li><a href="#contacto" data-pt="Contacto" data-en="Contact">Contacto</a></li>
+      </ul>
+    </nav>
+    <button id="lang" type="button">EN</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>João<span class="glow">Pereira</span></h1>
+        <p class="tagline" data-pt="Engenheiro Informático" data-en="Computer Engineer">Engenheiro Informático</p>
+        <p class="intro" data-pt="Licenciado em Engenharia Informática, com CTeSP em Redes e Sistemas Informáticos. Trabalho entre o software, os sistemas e as redes. No estágio na Ydeal desenvolvi o backend que recebe, em tempo real, os dados dos equipamentos de tratamento de água de hospitais. Tenho especial interesse em DevOps e cloud, mas estou aberto a outras áreas." data-en="Computer Engineering graduate with a higher technical diploma in Networks and Systems. I work across software, systems and networks. During my internship at Ydeal I developed the backend that receives real-time data from hospital water-treatment equipment. I'm especially interested in DevOps and cloud, but open to other areas.">Licenciado em Engenharia Informática, com CTeSP em Redes e Sistemas Informáticos. Trabalho entre o software, os sistemas e as redes. No estágio na Ydeal desenvolvi o backend que recebe, em tempo real, os dados dos equipamentos de tratamento de água de hospitais. Tenho especial interesse em DevOps e cloud, mas estou aberto a outras áreas.</p>
+        <div class="actions">
+          <a class="btn main" href="#trabalho" data-pt="Ver o que fiz" data-en="See my work">Ver o que fiz</a>
+          <a class="btn line" href="https://github.com/Joaopereira132" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn line" href="https://www.linkedin.com/in/joaopereira-" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+
+      <figure class="sys" aria-labelledby="sysCap">
+        <div class="sys-head">
+          <span><b>Osmose V2</b> <span data-pt="— arquitetura" data-en="— architecture">— arquitetura</span></span>
+          <span class="live"><i></i><span data-pt="a correr" data-en="running">a correr</span></span>
+        </div>
+        <svg viewBox="0 0 620 330" role="group" aria-labelledby="sysCap">
+          <defs>
+            <filter id="glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="halo" x="-30%" y="-60%" width="160%" height="220%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#4FE3D6" flood-opacity=".45"/></filter>
+            <linearGradient id="pipeGrad" x1="0" x2="1"><stop offset="0" stop-color="#2A8F8A"/><stop offset="1" stop-color="#4FE3D6"/></linearGradient>
+          </defs>
+
+          <!-- tubos: sensores -> kafka -->
+          <path class="pipe" id="p1" d="M58 45 C110 45 110 165 158 165"/>
+          <path class="pipe" id="p2" d="M58 105 C110 105 110 165 158 165"/>
+          <path class="pipe" id="p3" d="M58 165 L158 165"/>
+          <path class="pipe" id="p4" d="M58 225 C110 225 110 165 158 165"/>
+          <path class="pipe" id="p5" d="M58 285 C110 285 110 165 158 165"/>
+          <!-- kafka -> api -> bds -->
+          <path class="pipe flow" id="pk" d="M262 165 L338 165"/>
+          <path class="pipe" id="pm" d="M442 165 C480 165 480 85 512 85"/>
+          <path class="pipe" id="pg" d="M442 165 C480 165 480 245 512 245"/>
+          <path class="pipe flow" d="M442 165 C480 165 480 85 512 85"/>
+          <path class="pipe flow" d="M442 165 C480 165 480 245 512 245"/>
+
+          <!-- sensores -->
+          <g class="node sensor" tabindex="0" role="button" data-k="sensors" aria-label="Sensores">
+            <g transform="translate(40,45)"><circle class="c" r="17"/><circle class="dot" r="4"/></g>
+            <g transform="translate(40,105)"><circle class="c" r="17"/><circle class="dot" r="4"/></g>
+            <g transform="translate(40,165)"><circle class="c" r="17"/><circle class="dot" r="4"/></g>
+            <g transform="translate(40,225)"><circle class="c" r="17"/><circle class="dot" r="4"/></g>
+            <g transform="translate(40,285)"><circle class="c" r="17"/><circle class="dot" r="4"/></g>
+            <text x="40" y="322" text-anchor="middle" class="s" data-pt="5 sensores" data-en="5 sensors">5 sensores</text>
+          </g>
+
+          <g class="node" tabindex="0" role="button" data-k="kafka" aria-label="Apache Kafka">
+            <rect x="158" y="135" width="104" height="60" rx="12"/>
+            <text x="210" y="162" text-anchor="middle">Kafka</text>
+            <text x="210" y="180" text-anchor="middle" class="s" data-pt="fila de eventos" data-en="event stream">fila de eventos</text>
+          </g>
+          <g class="node on" tabindex="0" role="button" data-k="api" aria-label="API Node.js e Express">
+            <rect x="338" y="130" width="104" height="70" rx="12"/>
+            <text x="390" y="160" text-anchor="middle">API</text>
+            <text x="390" y="178" text-anchor="middle" class="s">Node + Express</text>
+            <text x="390" y="192" text-anchor="middle" class="s">JWT</text>
+          </g>
+          <g class="node" tabindex="0" role="button" data-k="mysql" aria-label="MySQL">
+            <rect x="512" y="58" width="96" height="54" rx="12"/>
+            <text x="560" y="82" text-anchor="middle">MySQL</text>
+            <text x="560" y="99" text-anchor="middle" class="s" data-pt="utilizadores" data-en="users">utilizadores</text>
+          </g>
+          <g class="node" tabindex="0" role="button" data-k="mongo" aria-label="MongoDB">
+            <rect x="512" y="218" width="96" height="54" rx="12"/>
+            <text x="560" y="242" text-anchor="middle">MongoDB</text>
+            <text x="560" y="259" text-anchor="middle" class="s" data-pt="leituras" data-en="readings">leituras</text>
+          </g>
+
+          <!-- pacotes -->
+          <g id="pkts"></g>
+                  </svg>
+        <div class="log" id="log" aria-hidden="true"></div>
+        <figcaption id="sysCap" class="hint" data-pt="Toca num bloco para ver o que faz." data-en="Tap a block to see what it does.">Toca num bloco para ver o que faz.</figcaption>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- O QUE FAÇO -->
+  <section class="block" id="trabalho">
+    <div class="wrap">
+      <h2 data-pt="O que sei fazer" data-en="What I can do">O que sei fazer</h2>
+      <div class="does">
+        <div>
+          <h3 data-pt="APIs que aguentam dados a sério" data-en="APIs that handle real data">APIs que aguentam dados a sério</h3>
+          <p data-pt="Node.js e Express, autenticação JWT com refresh token, validação de pedidos, documentação Swagger e testes de integração." data-en="Node.js and Express, JWT authentication with refresh tokens, request validation, Swagger documentation and integration tests.">Node.js e Express, autenticação JWT com refresh token, validação de pedidos, documentação Swagger e testes de integração.</p>
+          <span class="k">Osmose V2</span>
+        </div>
+        <div>
+          <h3 data-pt="Dados em tempo real" data-en="Real-time data">Dados em tempo real</h3>
+          <p data-pt="Leituras de sensores a passar por Apache Kafka, guardadas em MySQL e MongoDB conforme o tipo de dado." data-en="Sensor readings flowing through Apache Kafka, stored in MySQL or MongoDB depending on the kind of data.">Leituras de sensores a passar por Apache Kafka, guardadas em MySQL e MongoDB conforme o tipo de dado.</p>
+          <span class="k">Osmose V2</span>
+        </div>
+        <div>
+          <h3 data-pt="Linux e redes" data-en="Linux and networking">Linux e redes</h3>
+          <p data-pt="Firewall com nftables, serviços com systemd e ambientes com Docker Compose." data-en="nftables firewall, systemd services and Docker Compose environments.">Firewall com nftables, serviços com systemd e ambientes com Docker Compose.</p>
+          <span class="k">Pi-Shield e CTeSP</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJETOS (explorador) -->
+  <section class="block" id="projetos">
+    <div class="wrap">
+      <h2 data-pt="Projetos" data-en="Projects">Projetos</h2>
+      <p class="lede" data-pt="Escolhe um projeto para ver como está construído. Os diagramas respondem ao toque." data-en="Pick a project to see how it's built. The diagrams respond when you tap them.">Escolhe um projeto para ver como está construído. Os diagramas respondem ao toque.</p>
+
+      <div class="explorer">
+        <div class="tabs" role="tablist" aria-label="Projetos">
+          <button role="tab" id="t-osmose" aria-controls="p-osmose" aria-selected="true"><b>Osmose V2</b><span data-pt="Backend em tempo real" data-en="Real-time backend">Backend em tempo real</span></button>
+          <button role="tab" id="t-lab" aria-controls="p-lab" aria-selected="false" tabindex="-1"><b>Laboratório Cultural</b><span data-pt="Plataforma web com perfis" data-en="Web platform with roles">Plataforma web com perfis</span></button>
+          <button role="tab" id="t-pi" aria-controls="p-pi" aria-selected="false" tabindex="-1"><b>Pi-Shield</b><span data-pt="Segurança de rede" data-en="Network security">Segurança de rede</span></button>
+          <button role="tab" id="t-arm" aria-controls="p-arm" aria-selected="false" tabindex="-1"><b>Armazém 3D</b><span data-pt="Cena 3D no browser" data-en="3D scene in the browser">Cena 3D no browser</span></button>
+          <button role="tab" id="t-bank" aria-controls="p-bank" aria-selected="false" tabindex="-1"><b data-pt="Gestor de Contas" data-en="Bank Account Manager">Gestor de Contas</b><span data-pt="Java e orientação a objetos" data-en="Java and OOP">Java e orientação a objetos</span></button>
+        <button role="tab" id="t-ag" aria-controls="p-ag" aria-selected="false" tabindex="-1"><b data-pt="Equipa de agentes" data-en="Agent team">Equipa de agentes</b><span data-pt="Fluxo de trabalho com IA" data-en="AI workflow">Fluxo de trabalho com IA</span></button>
+        </div>
+
+        <!-- OSMOSE -->
+        <div class="panel" role="tabpanel" id="p-osmose" aria-labelledby="t-osmose">
+          <header class="ph">
+            <div><h3>Osmose V2</h3><p class="ctx" data-pt="Estágio na Ydeal, fevereiro a junho de 2026" data-en="Internship at Ydeal, February to June 2026">Estágio na Ydeal, fevereiro a junho de 2026</p></div>
+            <a class="btn line sm" href="https://github.com/Joaopereira132/osmose-v2-backend" target="_blank" rel="noopener" data-pt="Ver código" data-en="View code">Ver código</a>
+          </header>
+          <p class="sum" data-pt="API REST para registar hospitais e equipamentos e receber, em tempo real, as leituras dos sensores das máquinas de osmose inversa. A Ydeal trabalha em hemodiálise e queria acompanhar os equipamentos que tratam a água usada nos tratamentos." data-en="REST API to register hospitals and equipment and receive, in real time, sensor readings from reverse osmosis machines. Ydeal works in hemodialysis and wanted to monitor the equipment that treats the water used in treatments.">API REST para registar hospitais e equipamentos e receber, em tempo real, as leituras dos sensores das máquinas de osmose inversa. A Ydeal trabalha em hemodiálise e queria acompanhar os equipamentos que tratam a água usada nos tratamentos.</p>
+          <div class="cols">
+            <div>
+              <h4 data-pt="Como está construído" data-en="How it's built">Como está construído</h4>
+              <ul class="pts">
+                <li data-pt="<b>Duas bases de dados.</b> MySQL (Sequelize, com migrations e seeders) para hospitais, equipamentos e utilizadores; MongoDB (Mongoose) para as leituras." data-en="<b>Two databases.</b> MySQL (Sequelize, with migrations and seeders) for hospitals, equipment and users; MongoDB (Mongoose) for readings."><b>Duas bases de dados.</b> MySQL (Sequelize, com migrations e seeders) para hospitais, equipamentos e utilizadores; MongoDB (Mongoose) para as leituras.</li>
+                <li data-pt="<b>Kafka entre os sensores e a API.</b> Um simulador roda por 5 sensores com valores realistas, para testar sem hardware." data-en="<b>Kafka between sensors and API.</b> A simulator rotates across 5 sensors with realistic values, to test without hardware."><b>Kafka entre os sensores e a API.</b> Um simulador roda por 5 sensores com valores realistas, para testar sem hardware.</li>
+                <li data-pt="<b>Segurança.</b> JWT com token de acesso e refresh token, passwords com bcrypt, CORS e rate limiting." data-en="<b>Security.</b> JWT with access and refresh tokens, bcrypt passwords, CORS and rate limiting."><b>Segurança.</b> JWT com token de acesso e refresh token, passwords com bcrypt, CORS e rate limiting.</li>
+                <li data-pt="<b>Testes e ambiente.</b> Testes de integração com node:test e Supertest; MySQL, MongoDB, Kafka e Zookeeper a arrancar com Docker Compose." data-en="<b>Tests and environment.</b> Integration tests with node:test and Supertest; MySQL, MongoDB, Kafka and Zookeeper started with Docker Compose."><b>Testes e ambiente.</b> Testes de integração com node:test e Supertest; MySQL, MongoDB, Kafka e Zookeeper a arrancar com Docker Compose.</li>
+              </ul>
+            </div>
+            <div class="viz">
+              <h4 data-pt="Recursos da API" data-en="API resources">Recursos da API</h4>
+              <ul class="res"><li>Hospitais</li><li>Unidades</li><li>Marcas</li><li>Osmosis Types</li><li>Specifications</li><li>Sensores</li><li>Leituras</li></ul>
+              <p class="vt" data-pt="Cada recurso tem os seus pedidos numa coleção guardada no repositório." data-en="Each resource has its requests in a collection stored in the repository.">Cada recurso tem os seus pedidos numa coleção guardada no repositório.</p>
+              <p class="vt" data-pt="O diagrama do topo mostra este sistema a correr." data-en="The diagram at the top shows this system running.">O diagrama do topo mostra este sistema a correr.</p>
+              <a class="btn main sm" href="#main" data-pt="Ver o diagrama" data-en="See the diagram">Ver o diagrama</a>
+              <p class="stack">Node.js 22, Express, Kafka (KafkaJS), MySQL, MongoDB, JWT, Docker Compose, Swagger</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB CULTURAL -->
+        <div class="panel" role="tabpanel" id="p-lab" aria-labelledby="t-lab" hidden>
+          <header class="ph">
+            <div><h3>Laboratório Cultural</h3><p class="ctx" data-pt="Projeto em dupla, ISPGAYA, 2025/2026" data-en="Pair project, ISPGAYA, 2025/2026">Projeto em dupla, ISPGAYA, 2025/2026</p></div>
+            <a class="btn line sm" href="https://github.com/Joaopereira132/laboratorio-cultural" target="_blank" rel="noopener" data-pt="Ver código" data-en="View code">Ver código</a>
+          </header>
+          <p class="sum" data-pt="Plataforma para gerir e divulgar a atividade cultural de uma comunidade académica: eventos, clube de leitura, clube de teatro e agenda de eventos externos, com área pública e área de gestão por perfis." data-en="Platform to manage and promote the cultural life of an academic community: events, a book club, a theatre club and an external events calendar, with a public area and a role-based admin area.">Plataforma para gerir e divulgar a atividade cultural de uma comunidade académica: eventos, clube de leitura, clube de teatro e agenda de eventos externos, com área pública e área de gestão por perfis.</p>
+          <figure class="shot wide-shot">
+            <div class="shot-tabs" role="group" aria-label="Capturas">
+              <button type="button" class="st on" data-img="img/lab-home.jpg" data-pt="Página inicial" data-en="Home page">Página inicial</button>
+              <button type="button" class="st" data-img="img/lab-admin.jpg" data-pt="Backoffice" data-en="Admin area">Backoffice</button>
+            </div>
+            <div class="frame"><span class="dots"><i></i><i></i><i></i></span><img id="labImg" src="img/lab-home.jpg" alt="Captura do Laboratório Cultural" loading="lazy" width="1366" height="850"></div>
+          </figure>
+          
+          <div class="cols">
+            <div>
+              <h4 data-pt="Quem pode fazer o quê" data-en="Who can do what">Quem pode fazer o quê</h4>
+              <div class="roles" role="group" aria-label="Perfis">
+                <button type="button" class="role on" data-r="0">super_admin</button>
+                <button type="button" class="role" data-r="1">admin_leitura</button>
+                <button type="button" class="role" data-r="2">admin_teatro</button>
+                <button type="button" class="role" data-r="3">aluno</button>
+              </div>
+              <p class="roleout" id="roleOut" aria-live="polite"></p>
+              <h4 data-pt="Segurança" data-en="Security">Segurança</h4>
+              <ul class="pts">
+                <li data-pt="Passwords só como hash (scrypt) e queries SQL sempre com parâmetros." data-en="Passwords stored only as hashes (scrypt) and SQL queries always parameterised.">Passwords só como hash (scrypt) e queries SQL sempre com parâmetros.</li>
+                <li data-pt="Proteção CSRF em todos os formulários e ações de apagar só por POST." data-en="CSRF protection on every form and delete actions only via POST.">Proteção CSRF em todos os formulários e ações de apagar só por POST.</li>
+                <li data-pt="Cada admin de clube só mexe nos conteúdos do seu clube, verificado no servidor." data-en="Each club admin can only touch their own club's content, checked on the server.">Cada admin de clube só mexe nos conteúdos do seu clube, verificado no servidor.</li>
+              </ul>
+            </div>
+            <div class="viz">
+              <h4 data-pt="Sem overbooking" data-en="No overbooking">Sem overbooking</h4>
+              <p class="vt" data-pt="Um teste faz 20 inscrições ao mesmo tempo num evento com 3 vagas. A vaga é reservada com um único UPDATE atómico, por isso entram exatamente 3." data-en="A test fires 20 simultaneous sign-ups at an event with 3 seats. The seat is reserved with a single atomic UPDATE, so exactly 3 get in.">Um teste faz 20 inscrições ao mesmo tempo num evento com 3 vagas. A vaga é reservada com um único UPDATE atómico, por isso entram exatamente 3.</p>
+              <div class="seats" id="seats" aria-hidden="true"></div>
+              <button type="button" class="btn main sm" id="runSeats" data-pt="Simular 20 inscrições" data-en="Simulate 20 sign-ups">Simular 20 inscrições</button>
+              <p class="seatres" id="seatRes" aria-live="polite"></p>
+              <p class="stack">Python, Flask, Jinja2, MySQL, Flask-WTF, pytest</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PI-SHIELD -->
+        <div class="panel" role="tabpanel" id="p-pi" aria-labelledby="t-pi" hidden>
+          <header class="ph">
+            <div><h3>Pi-Shield</h3><p class="ctx" data-pt="Projeto de grupo, junho de 2026" data-en="Group project, June 2026">Projeto de grupo, junho de 2026</p></div>
+          </header>
+          <p class="sum" data-pt="Appliance de segurança de rede num Raspberry Pi: fica entre a Internet e a rede local, filtra o tráfego e mostra o estado num dashboard web." data-en="Network security appliance on a Raspberry Pi: it sits between the Internet and the local network, filters traffic and shows its status on a web dashboard.">Appliance de segurança de rede num Raspberry Pi: fica entre a Internet e a rede local, filtra o tráfego e mostra o estado num dashboard web.</p>
+          <div class="cols">
+            <div class="viz wide">
+              <svg viewBox="0 0 520 210" class="mini" role="group" aria-label="Pi-Shield">
+                <path class="pipe flow" d="M96 90 L196 90"/><path class="pipe flow" d="M324 90 L424 90"/><path class="pipe" d="M260 130 L260 168"/>
+                <g class="node" tabindex="0" role="button" data-pi="net"><rect x="12" y="62" width="84" height="56" rx="12"/><text x="54" y="95" text-anchor="middle">Internet</text></g>
+                <g class="node on" tabindex="0" role="button" data-pi="pi"><rect x="196" y="50" width="128" height="80" rx="14"/><text x="260" y="84" text-anchor="middle">Raspberry Pi</text><text x="260" y="102" text-anchor="middle" class="s">Linux, nftables</text><text x="260" y="116" text-anchor="middle" class="s">systemd</text></g>
+                <g class="node" tabindex="0" role="button" data-pi="lan"><rect x="424" y="62" width="84" height="56" rx="12"/><text x="466" y="88" text-anchor="middle" data-pt="Rede" data-en="Local">Rede</text><text x="466" y="104" text-anchor="middle" data-pt="local" data-en="network">local</text></g>
+                <g class="node" tabindex="0" role="button" data-pi="dash"><rect x="200" y="168" width="120" height="36" rx="10"/><text x="260" y="191" text-anchor="middle">Dashboard</text></g>
+              </svg>
+              <p class="roleout" id="piOut" aria-live="polite"></p>
+            </div>
+            <div>
+              <h4 data-pt="O que usámos" data-en="What we used">O que usámos</h4>
+              <ul class="pts">
+                <li data-pt="<b>Linux no Raspberry Pi</b> como base do appliance." data-en="<b>Linux on the Raspberry Pi</b> as the appliance's base."><b>Linux no Raspberry Pi</b> como base do appliance.</li>
+                <li data-pt="<b>nftables</b> para as regras de firewall." data-en="<b>nftables</b> for the firewall rules."><b>nftables</b> para as regras de firewall.</li>
+                <li data-pt="<b>systemd</b> para gerir os serviços." data-en="<b>systemd</b> to manage the services."><b>systemd</b> para gerir os serviços.</li>
+                <li data-pt="<b>Python e FastAPI</b> no dashboard." data-en="<b>Python and FastAPI</b> for the dashboard."><b>Python e FastAPI</b> no dashboard.</li>
+              </ul>
+              <p class="stack">Linux, nftables, systemd, Python, FastAPI</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARMAZÉM 3D -->
+        <div class="panel" role="tabpanel" id="p-arm" aria-labelledby="t-arm" hidden>
+          <header class="ph">
+            <div><h3>Armazém 3D</h3><p class="ctx" data-pt="Projeto em dupla, ISPGAYA" data-en="Pair project, ISPGAYA">Projeto em dupla, ISPGAYA</p></div>
+            <div class="hbtns">
+              <a class="btn main sm" href="https://joaopereira132.github.io/armazem-3d/" target="_blank" rel="noopener" data-pt="Abrir a cena 3D" data-en="Open the 3D scene">Abrir a cena 3D</a>
+              <a class="btn line sm" href="https://github.com/Joaopereira132/armazem-3d" target="_blank" rel="noopener" data-pt="Ver código" data-en="View code">Ver código</a>
+            </div>
+          </header>
+          <p class="sum" data-pt="Cena 3D interativa de um armazém com estantes inclinadas, caixas e um robô que percorre o corredor. Corre no browser com Three.js, sem passo de build." data-en="Interactive 3D scene of a warehouse with sloped shelves, boxes and a robot that travels down the aisle. Runs in the browser with Three.js, with no build step.">Cena 3D interativa de um armazém com estantes inclinadas, caixas e um robô que percorre o corredor. Corre no browser com Three.js, sem passo de build.</p>
+          <div class="cols">
+            <div class="viz wide">
+              <div class="frame"><span class="dots"><i></i><i></i><i></i></span><img src="img/armazem-3d.jpg" alt="Captura do Armazém 3D com as três estantes, o robô e o painel de controlo" loading="lazy" width="1280" height="720"></div>
+              <div class="cls-row" role="group" aria-label="Classes">
+                <button type="button" class="cls node" data-a="wh">Warehouse</button>
+                <button type="button" class="cls node" data-a="sh">Estante</button>
+                <button type="button" class="cls node" data-a="rb">Robot</button>
+              </div>
+              <p class="roleout" id="armOut" aria-live="polite"></p>
+            </div>
+            <div>
+              <h4 data-pt="Como está construído" data-en="How it's built">Como está construído</h4>
+              <ul class="pts">
+                <li data-pt="<b>Classes compostas</b> (MyBox, Estante, Warehouse, Robot), todas a estender THREE.Object3D." data-en="<b>Composed classes</b> (MyBox, Estante, Warehouse, Robot), all extending THREE.Object3D."><b>Classes compostas</b> (MyBox, Estante, Warehouse, Robot), todas a estender THREE.Object3D.</li>
+                <li data-pt="<b>Duas câmaras</b> (perspetiva e ortográfica) e quatro modos de navegação." data-en="<b>Two cameras</b> (perspective and orthographic) and four navigation modes."><b>Duas câmaras</b> (perspetiva e ortográfica) e quatro modos de navegação.</li>
+                <li data-pt="<b>Melhorado depois da entrega:</b> um só ciclo de render, robô a mover-se por tempo (igual a 60 ou 144 Hz) e resize sem deformar." data-en="<b>Improved after hand-in:</b> a single render loop, the robot moves by elapsed time (same at 60 or 144 Hz) and resizing no longer distorts."><b>Melhorado depois da entrega:</b> um só ciclo de render, robô a mover-se por tempo (igual a 60 ou 144 Hz) e resize sem deformar.</li>
+              </ul>
+              <p class="stack">JavaScript, Three.js, WebGL, lil-gui</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- GESTOR DE CONTAS -->
+        <div class="panel" role="tabpanel" id="p-bank" aria-labelledby="t-bank" hidden>
+          <header class="ph">
+            <div><h3 data-pt="Gestor de Contas Bancárias" data-en="Bank Account Manager">Gestor de Contas Bancárias</h3><p class="ctx" data-pt="Projeto em dupla, ISPGAYA" data-en="Pair project, ISPGAYA">Projeto em dupla, ISPGAYA</p></div>
+            <a class="btn line sm" href="https://github.com/Joaopereira132/gestor-contas-bancarias" target="_blank" rel="noopener" data-pt="Ver código" data-en="View code">Ver código</a>
+          </header>
+          <p class="sum" data-pt="Aplicação de desktop em Java e Swing para criar contas, fazer depósitos, levantamentos e transferências. O foco é a orientação a objetos: herança, classes abstratas, interfaces e polimorfismo." data-en="Desktop app in Java and Swing to create accounts and make deposits, withdrawals and transfers. The focus is object-oriented design: inheritance, abstract classes, interfaces and polymorphism.">Aplicação de desktop em Java e Swing para criar contas, fazer depósitos, levantamentos e transferências. O foco é a orientação a objetos: herança, classes abstratas, interfaces e polimorfismo.</p>
+          <div class="cols">
+            <div class="viz wide">
+              <svg viewBox="0 0 520 220" class="mini" role="group" aria-label="Classes">
+                <path class="pipe" d="M260 62 L260 84 M260 84 L130 84 L130 106 M260 84 L390 84 L390 106 M130 150 L130 172"/>
+                <g class="node on" tabindex="0" role="button" data-b="acc"><rect x="190" y="18" width="140" height="44" rx="10"/><text x="260" y="38" text-anchor="middle">Account</text><text x="260" y="53" text-anchor="middle" class="s" data-pt="abstrata" data-en="abstract">abstrata</text></g>
+                <g class="node" tabindex="0" role="button" data-b="chk"><rect x="55" y="106" width="150" height="44" rx="10"/><text x="130" y="126" text-anchor="middle">CheckingAccount</text><text x="130" y="141" text-anchor="middle" class="s" data-pt="à ordem" data-en="checking">à ordem</text></g>
+                <g class="node" tabindex="0" role="button" data-b="prz"><rect x="315" y="106" width="150" height="44" rx="10"/><text x="390" y="126" text-anchor="middle">ContaAPrazo</text><text x="390" y="141" text-anchor="middle" class="s" data-pt="a prazo" data-en="term deposit">a prazo</text></g>
+                <g class="node" tabindex="0" role="button" data-b="sal"><rect x="55" y="172" width="150" height="44" rx="10"/><text x="130" y="192" text-anchor="middle">SalaryAccount</text><text x="130" y="207" text-anchor="middle" class="s" data-pt="salário" data-en="salary">salário</text></g>
+              </svg>
+              <p class="roleout" id="bankOut" aria-live="polite"></p>
+            </div>
+            <div>
+              <h4 data-pt="Melhorado depois da entrega" data-en="Improved after hand-in">Melhorado depois da entrega</h4>
+              <ul class="pts">
+                <li data-pt="<b>Dinheiro em BigDecimal</b> em vez de double, porque 0.1 + 0.2 não dá 0.3." data-en="<b>Money in BigDecimal</b> instead of double, because 0.1 + 0.2 isn't 0.3."><b>Dinheiro em BigDecimal</b> em vez de double, porque 0.1 + 0.2 não dá 0.3.</li>
+                <li data-pt="<b>Validações:</b> NIF com dígito de controlo, código postal e maioridade." data-en="<b>Validation:</b> NIF check digit, postcode and legal age."><b>Validações:</b> NIF com dígito de controlo, código postal e maioridade.</li>
+                <li data-pt="<b>15 testes JUnit 5</b>, incluindo transferências recusadas que não podem mexer nos saldos." data-en="<b>15 JUnit 5 tests</b>, including rejected transfers that must not change balances."><b>15 testes JUnit 5</b>, incluindo transferências recusadas que não podem mexer nos saldos.</li>
+              </ul>
+              <p class="stack">Java 17, Swing, Maven, JUnit 5</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- EQUIPA DE AGENTES -->
+        <div class="panel" role="tabpanel" id="p-ag" aria-labelledby="t-ag" hidden>
+          <header class="ph">
+            <div><h3 data-pt="Equipa de agentes para o Claude Code" data-en="Agent team for Claude Code">Equipa de agentes para o Claude Code</h3><p class="ctx" data-pt="Projeto pessoal, dezembro de 2026" data-en="Personal project, December 2026">Projeto pessoal, dezembro de 2026</p></div>
+            <a class="btn line sm" href="https://github.com/Joaopereira132/claude-code-equipa-agentes" target="_blank" rel="noopener" data-pt="Ver no GitHub" data-en="View on GitHub">Ver no GitHub</a>
+          </header>
+          <p class="sum" data-pt="Um fluxo de trabalho com IA que funciona como uma pequena equipa de desenvolvimento. Com o comando /equipa, o tech-lead divide o pedido em tarefas e distribui-as por agentes com papéis e permissões diferentes. Usei-o para construir este portfólio." data-en="An AI workflow that works like a small development team. With the /equipa command, the tech lead splits the request into tasks and hands them to agents with different roles and permissions. I used it to build this portfolio.">Um fluxo de trabalho com IA que funciona como uma pequena equipa de desenvolvimento. Com o comando /equipa, o tech-lead divide o pedido em tarefas e distribui-as por agentes com papéis e permissões diferentes. Usei-o para construir este portfólio.</p>
+          <div class="cols">
+            <div class="viz wide">
+              <svg viewBox="0 0 560 250" class="mini" role="group" aria-label="Agentes">
+                <path class="pipe" d="M280 36 L280 62"/>
+                <path class="pipe flow" d="M280 106 C280 140 64 140 64 172 M280 106 C280 140 172 140 172 172 M280 106 L280 172 M280 106 C280 140 388 140 388 172 M280 106 C280 140 496 140 496 172"/>
+                <path class="pipe" d="M388 216 C388 236 172 236 172 216" stroke-dasharray="4 5"/>
+                <g class="node" tabindex="0" role="button" data-g="you"><rect x="222" y="6" width="116" height="30" rx="9"/><text x="280" y="26" text-anchor="middle" data-pt="Tu: /equipa" data-en="You: /equipa">Tu: /equipa</text></g>
+                <g class="node on" tabindex="0" role="button" data-g="lead"><rect x="214" y="62" width="132" height="44" rx="11"/><text x="280" y="89" text-anchor="middle">tech-lead</text></g>
+                <g class="node" tabindex="0" role="button" data-g="arq"><rect x="12" y="172" width="104" height="44" rx="11"/><text x="64" y="199" text-anchor="middle">arquiteto</text></g>
+                <g class="node" tabindex="0" role="button" data-g="dev"><rect x="120" y="172" width="104" height="44" rx="11"/><text x="172" y="199" text-anchor="middle">developer</text></g>
+                <g class="node" tabindex="0" role="button" data-g="ops"><rect x="228" y="172" width="104" height="44" rx="11"/><text x="280" y="199" text-anchor="middle">devops</text></g>
+                <g class="node" tabindex="0" role="button" data-g="test"><rect x="336" y="172" width="104" height="44" rx="11"/><text x="388" y="199" text-anchor="middle">tester</text></g>
+                <g class="node" tabindex="0" role="button" data-g="rev"><rect x="444" y="172" width="104" height="44" rx="11"/><text x="496" y="194" text-anchor="middle">revisor</text><text x="496" y="208" text-anchor="middle" class="s">sénior</text></g>
+                <text x="280" y="249" text-anchor="middle" class="s" data-pt="se um teste falhar, volta ao developer" data-en="if a test fails, it goes back to the developer">se um teste falhar, volta ao developer</text>
+              </svg>
+              <p class="roleout" id="agOut" aria-live="polite"></p>
+            </div>
+            <div>
+              <h4 data-pt="Como está construído" data-en="How it's built">Como está construído</h4>
+              <ul class="pts">
+                <li data-pt="<b>6 subagentes</b> definidos em Markdown, cada um com o seu papel e instruções." data-en="<b>6 subagents</b> defined in Markdown, each with its own role and instructions."><b>6 subagentes</b> definidos em Markdown, cada um com o seu papel e instruções.</li>
+                <li data-pt="<b>Permissões por papel:</b> o tech-lead e o revisor não editam ficheiros, o tester só mexe nos testes e o arquiteto só em docs/." data-en="<b>Role-based permissions:</b> the tech lead and reviewer don't edit files, the tester only touches tests and the architect only docs/."><b>Permissões por papel:</b> o tech-lead e o revisor não editam ficheiros, o tester só mexe nos testes e o arquiteto só em docs/.</li>
+                <li data-pt="<b>Um comando, /equipa,</b> que põe a equipa a trabalhar num pedido." data-en="<b>One command, /equipa,</b> that puts the team to work on a request."><b>Um comando, /equipa,</b> que põe a equipa a trabalhar num pedido.</li>
+              </ul>
+              <p class="stack">Claude Code, subagentes, Markdown</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PERCURSO -->
+  <section class="block" id="percurso">
+    <div class="wrap">
+      <h2 data-pt="Percurso" data-en="Journey">Percurso</h2>
+      <ol class="path">
+        <li class="now"><time>2026</time><div><h3 data-pt="Licenciatura em Engenharia Informática" data-en="BSc in Computer Engineering">Licenciatura em Engenharia Informática</h3><p>ISPGAYA</p></div></li>
+        <li><time>2026</time><div><h3 data-pt="Estágio em backend na Ydeal" data-en="Backend internship at Ydeal">Estágio em backend na Ydeal</h3><p data-pt="Remoto, fevereiro a junho. Backend do Osmose V2." data-en="Remote, February to June. Osmose V2 backend.">Remoto, fevereiro a junho. Backend do Osmose V2.</p></div></li>
+        <li><time>2024</time><div><h3 data-pt="Estágio na Golfinho Software" data-en="Internship at Golfinho Software">Estágio na Golfinho Software</h3><p data-pt="Lourosa, fevereiro a junho. Base de dados de um sistema de gestão comercial em WinDev/WLanguage." data-en="Lourosa, February to June. Database for a commercial management system in WinDev/WLanguage.">Lourosa, fevereiro a junho. Base de dados de um sistema de gestão comercial em WinDev/WLanguage.</p></div></li>
+        <li><time>2024</time><div><h3 data-pt="CTeSP em Redes e Sistemas Informáticos" data-en="Higher Technical Diploma in Networks and Systems">CTeSP em Redes e Sistemas Informáticos</h3><p data-pt="ISPGAYA. Administração de sistemas, sistemas operativos, redes e segurança." data-en="ISPGAYA. Systems administration, operating systems, networking and security.">ISPGAYA. Administração de sistemas, sistemas operativos, redes e segurança.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- COMPETÊNCIAS -->
+  <section class="block" id="competencias">
+    <div class="wrap">
+      <h2 data-pt="Ferramentas que usei" data-en="Tools I've used">Ferramentas que usei</h2>
+      <div class="skills">
+        <div><h3>Backend</h3><ul><li>Node.js, Express</li><li>Python, Flask, FastAPI</li><li>Java, Swing</li><li>REST APIs</li><li>JavaScript, Three.js</li></ul></div>
+        <div><h3 data-pt="Dados" data-en="Data">Dados</h3><ul><li>MySQL, SQL</li><li>MongoDB</li><li>Apache Kafka</li></ul></div>
+        <div><h3>Infra</h3><ul><li>Linux, Bash</li><li>Docker, Docker Compose</li><li>systemd, nftables</li><li data-pt="Redes" data-en="Networking">Redes</li></ul></div>
+        <div><h3 data-pt="Dia a dia" data-en="Day to day">Dia a dia</h3><ul><li>Git, GitHub</li><li>Swagger</li><li>Supertest, pytest, JUnit</li><li>Claude Code</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <h2 data-pt="Vamos falar?" data-en="Let's talk?">Vamos falar?</h2>
+      <p class="lede" style="color:var(--muted);margin-top:14px" data-pt="Disponível para começar já. Interesse especial em DevOps e cloud, aberto a backend, sistemas e outras áreas da engenharia informática." data-en="Available to start now. Especially interested in DevOps and cloud, open to backend, systems and other areas of computer engineering.">Disponível para começar já. Interesse especial em DevOps e cloud, aberto a backend, sistemas e outras áreas da engenharia informática.</p>
+      <div class="mail">
+        <a class="addr" href="mailto:jr4527030@gmail.com">jr4527030@gmail.com</a>
+        <button id="copy" type="button" data-pt="Copiar email" data-en="Copy email">Copiar email</button>
+      </div>
+      <div class="links">
+        <a class="btn line" href="https://www.linkedin.com/in/joaopereira-" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn line" href="https://github.com/Joaopereira132" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 João Pereira</span>
+    <a href="#main" data-pt="Voltar ao topo" data-en="Back to top">Voltar ao topo</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lang = 'pt';
+  try { lang = localStorage.getItem('lang') || 'pt'; } catch(e){}
+  var btn = document.getElementById('lang');
+
+  var info = {
+    pt:{
+      sensors:['Sensores','Cinco sensores nos equipamentos de osmose. Para testar sem hardware, há um simulador que gera leituras realistas e roda pelos cinco.'],
+      kafka:['Apache Kafka','Fila de eventos entre os sensores e a API. As leituras entram aqui e a API consome-as com KafkaJS.'],
+      api:['API Node.js + Express','O centro do sistema: autenticação JWT com refresh token, CORS e rate limiting, documentação Swagger e testes de integração com Supertest.'],
+      mysql:['MySQL','Dados com relações, como utilizadores e equipamentos, através do Sequelize.'],
+      mongo:['MongoDB','O volume de leituras dos sensores, através do Mongoose.']
+    },
+    en:{
+      sensors:['Sensors','Five sensors on the osmosis equipment. To test without hardware, there is a simulator that generates realistic readings and rotates across all five.'],
+      kafka:['Apache Kafka','Event stream between the sensors and the API. Readings land here and the API consumes them with KafkaJS.'],
+      api:['Node.js + Express API','The core of the system: JWT authentication with refresh tokens, CORS and rate limiting, Swagger docs and integration tests with Supertest.'],
+      mysql:['MySQL','Relational data such as users and equipment, through Sequelize.'],
+      mongo:['MongoDB','The volume of sensor readings, through Mongoose.']
+    }
+  };
+  var current = 'api';
+  var detail = document.getElementById('detail');
+  function show(k){
+    current = k;
+    document.querySelectorAll('.sys .node').forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-k') === k); });
+    var d = info[lang][k];
+    detail.innerHTML = '<strong>' + d[0] + '</strong>' + d[1];
+  }
+  document.querySelectorAll('.sys .node').forEach(function(n){
+    n.addEventListener('click', function(){ show(n.getAttribute('data-k')); });
+    n.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(n.getAttribute('data-k')); } });
+  });
+
+
+  // ---------- explorador de projetos ----------
+  var T = {
+    pt:{
+      roles:[['super_admin','Gere tudo: eventos, notícias, livros, utilizadores e categorias.'],['admin_leitura','Gere eventos, notícias e livros do Clube de Leitura. Não consegue mexer no teatro.'],['admin_teatro','Gere eventos e notícias do Clube de Teatro. Não consegue mexer na leitura.'],['aluno','Inscreve-se em eventos e clubes. Sem acesso ao backoffice.']],
+      pi:{net:['Internet','O tráfego que vem de fora entra primeiro no Pi-Shield.'],pi:['Raspberry Pi','Linux com regras de firewall em nftables e serviços geridos por systemd.'],lan:['Rede local','Os dispositivos de casa ou do escritório, atrás do Pi-Shield.'],dash:['Dashboard','Interface web em Python e FastAPI para ver o estado do appliance.']},
+      arm:{wh:['Warehouse','Junta as 3 estantes, o chão, a parede e 3 focos de luz.'],sh:['Estante','3 andares inclinados com caixas abertas (MyBox).'],rb:['Robot','Corpo, rodas e braço. Percorre o corredor a uma velocidade baseada no tempo, igual em qualquer ecrã.']},
+      bank:{acc:['Account','Classe abstrata com número de conta, NIF e saldo. Cada subclasse define a regra de levantamento.'],chk:['CheckingAccount','Conta à ordem: o saldo final não pode ficar abaixo do saldo mínimo.'],sal:['SalaryAccount','Conta salário: pode ficar negativa até ao limite de descoberto.'],prz:['ContaAPrazo','Só deixa levantar depois do vencimento, com depósito mínimo de 500 €.']},
+      ag:{you:['Tu','Escreves /equipa e o pedido. Recebes no fim um resumo do que foi feito.'],lead:['tech-lead','Percebe o pedido, divide-o em subtarefas e decide quem faz o quê. Não edita ficheiros.'],arq:['arquiteto','Desenha o modelo de dados, o fluxo e a API. Só escreve em docs/.'],dev:['developer','Implementa o código completo e explica onde e porquê.'],ops:['devops','Docker, Docker Compose, CI/CD e .env.example. Só entra se for preciso.'],test:['tester','Escreve e corre testes. Se algo falhar, devolve ao developer.'],rev:['revisor-sénior','Revê segurança e qualidade e explica o resultado. Não edita ficheiros.']},
+      seatsDone:function(){return '<b>3 inscrições</b> aceites, 17 recusadas. Nenhuma vaga a mais.';}
+    },
+    en:{
+      roles:[['super_admin','Manages everything: events, news, books, users and categories.'],['admin_leitura','Manages Book Club events, news and books. Cannot touch the theatre club.'],['admin_teatro','Manages Theatre Club events and news. Cannot touch the book club.'],['aluno','Signs up for events and clubs. No admin access.']],
+      pi:{net:['Internet','Traffic from outside reaches the Pi-Shield first.'],pi:['Raspberry Pi','Linux with nftables firewall rules and systemd-managed services.'],lan:['Local network','Home or office devices, behind the Pi-Shield.'],dash:['Dashboard','Web interface in Python and FastAPI to see the appliance status.']},
+      arm:{wh:['Warehouse','Brings together the 3 shelves, floor, wall and 3 spotlights.'],sh:['Estante','3 sloped levels with open boxes (MyBox).'],rb:['Robot','Body, wheels and arm. Travels down the aisle at a time-based speed, the same on any screen.']},
+      bank:{acc:['Account','Abstract class with account number, NIF and balance. Each subclass defines its withdrawal rule.'],chk:['CheckingAccount','Checking account: the final balance cannot drop below the minimum balance.'],sal:['SalaryAccount','Salary account: may go negative up to the overdraft limit.'],prz:['ContaAPrazo','Only allows withdrawals after maturity, with a minimum deposit of €500.']},
+      ag:{you:['You','You type /equipa and the request. At the end you get a summary of what was done.'],lead:['tech-lead','Understands the request, splits it into subtasks and decides who does what. Does not edit files.'],arq:['architect','Designs the data model, flow and API. Only writes to docs/.'],dev:['developer','Implements the full code and explains where and why.'],ops:['devops','Docker, Docker Compose, CI/CD and .env.example. Only called when needed.'],test:['tester','Writes and runs tests. If something fails, sends it back to the developer.'],rev:['senior reviewer','Reviews security and quality and explains the result. Does not edit files.']},
+      seatsDone:function(){return '<b>3 sign-ups</b> accepted, 17 rejected. Not one seat too many.';}
+    }
+  };
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(t, focus){
+    tabs.forEach(function(x){
+      var on = x === t;
+      x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function(t, k){
+    t.addEventListener('click', function(){ selectTab(t); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') n = tabs[(k+1) % tabs.length];
+      if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') n = tabs[(k-1+tabs.length) % tabs.length];
+      if (n) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  var state = { role:0, pi:'pi', arm:'rb', bank:'acc', ag:'lead' };
+  function out(id, d){ document.getElementById(id).innerHTML = '<strong>' + d[0] + '</strong>' + d[1]; }
+  function renderRole(){ document.querySelectorAll('.role').forEach(function(b){ b.classList.toggle('on', +b.dataset.r === state.role); }); out('roleOut', T[lang].roles[state.role]); }
+  document.querySelectorAll('.role').forEach(function(b){ b.addEventListener('click', function(){ state.role = +b.dataset.r; renderRole(); }); });
+
+  function wire(attr, key, outId){
+    var nodes = document.querySelectorAll('[data-' + attr + ']');
+    function render(){ nodes.forEach(function(n){ n.classList.toggle('on', n.getAttribute('data-' + attr) === state[key]); }); out(outId, T[lang][key][state[key]]); }
+    nodes.forEach(function(n){
+      var go = function(){ state[key] = n.getAttribute('data-' + attr); render(); };
+      n.addEventListener('click', go);
+      n.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+    return render;
+  }
+  var renderPi = wire('pi','pi','piOut'), renderArm = wire('a','arm','armOut'), renderBank = wire('b','bank','bankOut'), renderAg = wire('g','ag','agOut');
+
+  // overbooking: 20 pedidos, 3 vagas
+  var seatsEl = document.getElementById('seats'), seatRes = document.getElementById('seatRes'), runBtn = document.getElementById('runSeats');
+  for (var q = 0; q < 20; q++) { var c = document.createElement('i'); if (q < 3) c.className = 'cap'; seatsEl.appendChild(c); }
+  var running = false;
+  runBtn.addEventListener('click', function(){
+    if (running) return; running = true;
+    var cells = seatsEl.children, order = [];
+    for (var k = 0; k < 20; k++) { cells[k].className = k < 3 ? 'cap' : ''; order.push(k); }
+    seatRes.innerHTML = '';
+    order.sort(function(){ return Math.random() - .5; });
+    var accepted = 0;
+    order.forEach(function(idx, step){
+      setTimeout(function(){
+        var cell = cells[step];
+        if (accepted < 3) { cell.className = 'ok'; accepted++; } else { cell.className = 'no'; }
+        if (step === 19) { seatRes.innerHTML = T[lang].seatsDone(); running = false; }
+      }, reduce ? 0 : step * 70);
+    });
+  });
+
+  // robô a andar no corredor (por tempo, como no projeto)
+  var robot = document.getElementById('robot');
+  if (robot) {
+    var x = 20, dir = 1, last = null;
+    robot.setAttribute('transform', 'translate(' + x + ',168)');
+    if (!reduce) (function loop(ts){
+      if (last === null) last = ts;
+      var dt = Math.min((ts - last) / 1000, .05); last = ts;
+      if (!document.hidden) { x += dir * 60 * dt; if (x > 466) { x = 466; dir = -1; } if (x < 10) { x = 10; dir = 1; } robot.setAttribute('transform', 'translate(' + x.toFixed(1) + ',168)'); }
+      requestAnimationFrame(loop);
+    })(performance.now());
+  }
+
+
+  document.querySelectorAll('.st').forEach(function(b){ b.addEventListener('click', function(){
+    document.querySelectorAll('.st').forEach(function(x){ x.classList.toggle('on', x === b); });
+    document.getElementById('labImg').src = b.dataset.img;
+  }); });
+  function renderExplorer(){ renderRole(); renderPi(); renderArm(); renderBank(); renderAg(); }
+
+  function apply(l){
+    lang = l;
+    document.documentElement.lang = l === 'pt' ? 'pt-PT' : 'en';
+    document.querySelectorAll('[data-pt]').forEach(function(el){
+      var v = el.getAttribute('data-' + l);
+      if (el.tagName === 'text' || el.tagName === 'BUTTON') el.textContent = v; else el.innerHTML = v;
+    });
+    btn.textContent = l === 'pt' ? 'EN' : 'PT';
+    btn.setAttribute('aria-label', l === 'pt' ? 'Mudar para inglês' : 'Switch to Portuguese');
+    try { localStorage.setItem('lang', l); } catch(e){}
+    show(current);
+    if (typeof renderExplorer === 'function') renderExplorer();
+  }
+  btn.addEventListener('click', function(){ apply(lang === 'pt' ? 'en' : 'pt'); });
+
+  // copiar email (resposta a uma ação)
+  var copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', function(){
+    var done = function(){ copyBtn.textContent = lang === 'pt' ? 'Email copiado' : 'Email copied'; setTimeout(function(){ copyBtn.textContent = copyBtn.getAttribute('data-' + lang); }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText('jr4527030@gmail.com').then(done, done); else done();
+  });
+
+  // borda do header ao fazer scroll
+  var top = document.getElementById('top');
+  window.addEventListener('scroll', function(){ top.classList.toggle('scrolled', window.scrollY > 8); }, { passive:true });
+
+  // pacotes de dados a passar pelos tubos
+  var NS = 'http://www.w3.org/2000/svg';
+  var g = document.getElementById('pkts');
+  var log = document.getElementById('log');
+  var sensorPaths = ['p1','p2','p3','p4','p5'].map(function(id){ return document.getElementById(id); });
+  var pk = document.getElementById('pk'), pm = document.getElementById('pm'), pg = document.getElementById('pg');
+  var names = ['condutividade','pressão','temperatura','caudal','pH'];
+  var namesEn = ['conductivity','pressure','temperature','flow','pH'];
+
+  function travel(path, dur, cls, cb){
+    var c = document.createElementNS(NS, 'circle');
+    c.setAttribute('r', 3.6); c.setAttribute('class', 'pkt' + (cls ? ' ' + cls : ''));
+    g.appendChild(c);
+    var len = path.getTotalLength(), t0 = null;
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var e = p < .5 ? 2*p*p : 1 - Math.pow(-2*p + 2, 2) / 2;
+      var pt = path.getPointAtLength(e * len);
+      c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y);
+      if (p < 1) requestAnimationFrame(step); else { g.removeChild(c); cb && cb(); }
+    }
+    requestAnimationFrame(step);
+  }
+  var i = 0;
+  function emit(){
+    if (document.hidden) { setTimeout(emit, 900); return; }
+    var s = i % 5; i++;
+    var alert = false;
+    var val = (s === 4 ? (6.8 + Math.random()*.6).toFixed(2) : (Math.random()*90 + 10).toFixed(1));
+    travel(sensorPaths[s], 900, alert ? 'alert' : '', function(){
+      travel(pk, 520, alert ? 'alert' : '', function(){
+        travel(Math.random() < .25 ? pm : pg, 620, alert ? 'alert' : '');
+        var n = (lang === 'pt' ? names : namesEn)[s];
+        log.textContent = '> sensor-' + (s+1) + '  ' + n + '=' + val + (alert ? (lang === 'pt' ? '  ⚠ fora do intervalo' : '  ⚠ out of range') : '  ok');
+      });
+    });
+    setTimeout(emit, 700);
+  }
+  if (!reduce) emit(); else log.textContent = '> sensor-1  condutividade=42.0  ok';
+
+  apply(lang);
+})();
+</script>
+</body>
+</html>
