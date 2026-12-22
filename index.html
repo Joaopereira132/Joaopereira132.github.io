@@ -241,7 +241,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--muted);f
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{color:var(--muted)}
 
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.pkt{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -747,7 +747,7 @@ footer a{color:var(--muted)}
         var cell = cells[step];
         if (accepted < 3) { cell.className = 'ok'; accepted++; } else { cell.className = 'no'; }
         if (step === 19) { seatRes.innerHTML = T[lang].seatsDone(); running = false; }
-      }, reduce ? 0 : step * 70);
+      }, step * 70);
     });
   });
 
@@ -827,16 +827,17 @@ footer a{color:var(--muted)}
     var s = i % 5; i++;
     var alert = false;
     var val = (s === 4 ? (6.8 + Math.random()*.6).toFixed(2) : (Math.random()*90 + 10).toFixed(1));
-    travel(sensorPaths[s], 900, alert ? 'alert' : '', function(){
-      travel(pk, 520, alert ? 'alert' : '', function(){
-        travel(Math.random() < .25 ? pm : pg, 620, alert ? 'alert' : '');
+    var k = reduce ? 1.8 : 1;
+    travel(sensorPaths[s], 900 * k, alert ? 'alert' : '', function(){
+      travel(pk, 520 * k, alert ? 'alert' : '', function(){
+        travel(Math.random() < .25 ? pm : pg, 620 * k, alert ? 'alert' : '');
         var n = (lang === 'pt' ? names : namesEn)[s];
         log.textContent = '> sensor-' + (s+1) + '  ' + n + '=' + val + (alert ? (lang === 'pt' ? '  ⚠ fora do intervalo' : '  ⚠ out of range') : '  ok');
       });
     });
-    setTimeout(emit, 700);
+    setTimeout(emit, 700 * k);
   }
-  if (!reduce) emit(); else log.textContent = '> sensor-1  condutividade=42.0  ok';
+  emit();
 
   apply(lang);
 })();
